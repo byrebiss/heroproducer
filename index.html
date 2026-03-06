@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Путь — byrebiss</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ФОНОВЫЕ КАНВАСЫ -->
+<canvas id="bg-c"></canvas>
+<canvas id="wave-c"></canvas>
+
+<!-- КУРСОР -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- ГЛИТЧ ОВЕРЛЕЙ -->
+<div id="glitch"></div>
+
+<!-- ТАЙМЕР -->
+<div id="timer-ov">
+  <div class="t-wrap">
+    <svg width="110" height="110" viewBox="0 0 110 110">
+      <circle class="t-bg" cx="55" cy="55" r="47.5"/>
+      <circle class="t-arc" id="t-arc" cx="55" cy="55" r="47.5"/>
+    </svg>
+    <div class="t-num" id="t-num">15</div>
+  </div>
+  <div class="t-label">выбери</div>
+</div>
+
+<!-- ЗАГРУЗЧИК -->
+<div class="screen active" id="s-loader">
+  <canvas id="eye-c" width="280" height="120"></canvas>
+</div>
+
+<!-- ИНТРО -->
+<div class="screen" id="s-intro">
+  <div class="il">byrebiss</div>
+  <div class="it">Путь.<em>Который всё меняет.</em></div>
+  <div class="iline"></div>
+  <div class="isub">Твоя история начинается здесь.</div>
+  <button class="btn" onclick="goHook()"><span>Начать</span></button>
+</div>
+
+<!-- ХУК -->
+<div class="screen" id="s-hook">
+  <div class="hq" id="hq"></div>
+  <div class="hs" id="hs">Пройди путь, который приведёт тебя к себе.</div>
+  <button class="btns" onclick="startGame()">Я готова</button>
+</div>
+
+<!-- ПЕРЕХОД АКТА -->
+<div class="screen" id="s-act">
+  <canvas id="act-canvas"></canvas>
+  <div class="abn" id="abn">I</div>
+  <div class="al" id="al">АКТ I</div>
+  <div class="an" id="an">Обычный мир</div>
+  <div class="as" id="as"></div>
+</div>
+
+<!-- РЕАКЦИЯ (после выбора) -->
+<div class="screen" id="s-react">
+  <canvas id="react-c"></canvas>
+  <div class="react-body">
+    <div class="react-txt" id="react-txt"></div>
+  </div>
+  <div class="react-cont" id="react-cont" onclick="advanceFromReact()">далее</div>
+</div>
+
+<!-- ВИЗУАЛЬНАЯ ФАЗА -->
+<div class="screen" id="s-vis">
+  <canvas id="vis-c"></canvas>
+  <div class="vis-hint" id="vis-hint"></div>
+  <div class="vis-skip" id="vis-skip" onclick="advanceFromVis()">продолжить</div>
+</div>
+
+<!-- ИГРОВАЯ СЦЕНА -->
+<div class="screen" id="s-game">
+  <div class="gi">
+    <div class="gp"><div class="gpf" id="gpf"></div></div>
+    <div class="gh">
+      <div class="gch" id="gch"></div>
+      <div class="gtitle" id="gtitle"></div>
+    </div>
+    <div class="gbody">
+      <div class="gstory" id="gstory"></div>
+      <div class="gq" id="gq"></div>
+      <div class="gchoices" id="gchoices"></div>
+    </div>
+  </div>
+</div>
+
+<!-- РЕЗУЛЬТАТ -->
+<div class="screen" id="s-result">
+  <div class="rw">
+    <div class="rtop">
+      <canvas id="gen-c"></canvas>
+      <canvas id="three-c"></canvas>
+      <div class="rtop-txt">
+        <span class="rbadge">Твой результат</span>
+        <div class="rname" id="rname"></div>
+        <div class="rnsub" id="rnsub"></div>
+      </div>
+    </div>
+    <div class="rbody">
+      <div class="rsec">
+        <div class="rsect">Кто ты</div>
+        <div class="rtxt" id="rdesc"></div>
+      </div>
+      <div class="rsec">
+        <div class="rsect">Энергия пути</div>
+        <div class="sbars" id="rbars"></div>
+      </div>
+    </div>
+    <div class="rcta">
+      <div class="rcta-txt" id="rcta"></div>
+      <button class="bcta" onclick="openTG()">Напиши мне</button>
+      <button class="bshare" onclick="shareResult()">Поделиться результатом</button>
+      <button class="brestart" onclick="restart()">Пройти заново</button>
+    </div>
+    <div class="rfoot">@byrebiss</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script src="particles.js"></script>
+<script src="eye.js"></script>
+<script src="animations.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
